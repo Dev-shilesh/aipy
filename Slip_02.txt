@@ -1,0 +1,65 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 02
+
+-------------------------------------------------------
+
+Q1. Write a Program to Implement Depth First Search using Python.
+
+g, start, expected = ({'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}, 'A', ['A', 'B', 'D', 'E', 'C', 'F'])
+seen = set()
+out = []
+def dfs(n):
+    if n not in seen:
+        out.append(n)
+        seen.add(n)
+        for i in g[n]:
+            dfs(i)
+dfs(start)
+print(*out)
+
+-------------------------------------------------------
+
+Q2. Write a program to implement A* algorithm.
+
+from heapq import heappush, heappop
+g = {'A': [('B', 1), ('C', 4)], 'B': [('D', 2)], 'C': [('D', 1)], 'D': []}
+h = {'A': 3, 'B': 2, 'C': 1, 'D': 0}
+q = [(h['A'], 0, 'A', ['A'])]
+best = {}
+while q:
+    f, c, n, path = heappop(q)
+    if n in best and best[n] <= c:
+        continue
+    best[n] = c
+    if n == 'D':
+        break
+    for v, w in g[n]:
+        heappush(q, (c + w + h[v], c + w, v, path + [v]))
+print("Path:", path)
+print("Cost:", c)
+
+-------------------------------------------------------
+
+Q2 (OR). Write a Program to Implement Tic-Tac-Toe game using Python.
+
+b = [' ']*9
+wins = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+p = 'X'
+for turn in range(9):
+    while True:
+        s = input(p+' Enter position (1-9): ')
+        if s in list('123456789') and b[int(s)-1]==' ':
+            break
+        print('Invalid move')
+    b[int(s)-1] = p
+    for j in range(0,9,3):
+        print('|'.join(b[j:j+3]))
+    if any(all(b[k]==p for k in w) for w in wins):
+        print(p,'Wins')
+        break
+    p = 'O' if p=='X' else 'X'
+else:
+    print('Draw')

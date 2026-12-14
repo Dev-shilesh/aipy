@@ -1,0 +1,72 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 20
+
+-------------------------------------------------------
+
+Q1. Write a Program to Implement Depth First Search using Python.
+
+g, start, expected = ({'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}, 'A', ['A', 'B', 'D', 'E', 'C', 'F'])
+seen = set()
+out = []
+def dfs(n):
+    if n not in seen:
+        out.append(n)
+        seen.add(n)
+        for i in g[n]:
+            dfs(i)
+dfs(start)
+print(*out)
+
+-------------------------------------------------------
+
+Q2. Write a program to implement AO* algorithm.
+
+g = {'A': [[('B', 1)], [('C', 1), ('D', 1)]], 'B': [[('E', 4)]], 'C': [], 'D': [], 'E': []}
+h = {'A': 0, 'B': 1, 'C': 0, 'D': 0, 'E': 0}
+solved = set()
+choice = {}
+def ao(n):
+    if not g[n]:
+        solved.add(n)
+        return
+
+    def cost(group):
+        return sum((w + h[v] for v, w in group))
+    while n not in solved:
+        group = min(g[n], key=cost)
+        choice[n] = group
+        h[n] = cost(group)
+        if all((v in solved for v, w in group)):
+            solved.add(n)
+        else:
+            for v, w in group:
+                if v not in solved:
+                    ao(v)
+                    break
+ao('A')
+print("Minimum Cost:", h["A"])
+print("Solution:", choice["A"])
+
+-------------------------------------------------------
+
+Q2 (OR). Given a number of cities and the cost of connecting them, find the minimum cost to connect all cities. Use Kruskal's algorithm to solve.
+
+edges, vertices, expected = ([(5, 'a', 'b'), (6, 'a', 'd'), (3, 'b', 'd'), (1, 'b', 'c'), (4, 'c', 'd'), (6, 'c', 'e'), (2, 'd', 'e')], 'abcde', 11)
+p = {v: v for v in vertices}
+cost = 0
+count = 0
+def find(x):
+    while p[x] != x:
+        x = p[x]
+    return x
+for w, u, v in sorted(edges):
+    a, b = (find(u), find(v))
+    if a != b:
+        p[a] = b
+        cost += w
+        count += 1
+        print(u, v, w)
+print("Minimum Cost:", cost)

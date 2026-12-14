@@ -1,0 +1,61 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 15
+
+-------------------------------------------------------
+
+Q1. Write a Python program to implement Depth First Search algorithm. Refer the following graph as an Input for the program. [Initial node=1,Goal node=8]
+
+g = {1: [2, 3], 2: [1, 4, 5], 3: [1, 6, 7], 4: [2, 8], 5: [2, 8], 6: [3, 8], 7: [3, 8], 8: [4, 5, 6, 7]}
+seen = set()
+def dfs(n, path):
+    if n == 8:
+        return path + [n]
+    seen.add(n)
+    for i in g[n]:
+        if i not in seen:
+            p = dfs(i, path + [n])
+            if p:
+                return p
+print("Path:", dfs(1, []))
+
+-------------------------------------------------------
+
+Q2. Write a Program to Implement Alpha-Beta Pruning using Python.
+
+a = [3, 5, 6, 9, 1, 2, 0, -1]
+def ab(d, i, alpha, beta, maxi):
+    if d == 3:
+        return a[i]
+    if maxi:
+        v = -float('inf')
+        for j in range(2):
+            v = max(v, ab(d + 1, i * 2 + j, alpha, beta, False))
+            alpha = max(alpha, v)
+            if alpha >= beta:
+                break
+    else:
+        v = float('inf')
+        for j in range(2):
+            v = min(v, ab(d + 1, i * 2 + j, alpha, beta, True))
+            beta = min(beta, v)
+            if alpha >= beta:
+                break
+    return v
+print("Optimal Value:", ab(0,0,-float("inf"),float("inf"),True))
+
+-------------------------------------------------------
+
+Q2 (OR). Develop a Restaurant Reservation Assistant (A simple chatbot that helps customers make reservations or ask about the menu.)
+
+print("Restaurant Bot")
+while True:
+ s=input("You: ").lower()
+ if s=="bye": print("Bot: Thank you!");break
+ elif "menu" in s: print("Bot: Pizza, Burger, Biryani")
+ elif "book" in s or "reservation" in s:
+  name=input("Name: ");people=input("Number of People: ");time=input("Time: ");print("Demo reservation:",name,people,time)
+ elif "time" in s: print("Bot: 10 AM to 10 PM")
+ else: print("Bot: Ask about menu or booking")

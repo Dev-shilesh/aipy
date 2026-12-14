@@ -1,0 +1,66 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 16
+
+-------------------------------------------------------
+
+Q1. Write a Python program to implement Depth First Search algorithm. Refer the following graph as an Input for the program. [Initial node=1,Goal node=8]
+
+g = {1: [2, 3], 2: [1, 4, 5], 3: [1, 6, 7], 4: [2, 8], 5: [2, 8], 6: [3, 8], 7: [3, 8], 8: [4, 5, 6, 7]}
+seen = set()
+def dfs(n, path):
+    if n == 8:
+        return path + [n]
+    seen.add(n)
+    for i in g[n]:
+        if i not in seen:
+            p = dfs(i, path + [n])
+            if p:
+                return p
+print("Path:", dfs(1, []))
+
+-------------------------------------------------------
+
+Q2. Write a Program to Implement Tic-Tac-Toe game using Python.
+
+b = [' ']*9
+wins = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+p = 'X'
+for turn in range(9):
+    while True:
+        s = input(p+' Enter position (1-9): ')
+        if s in list('123456789') and b[int(s)-1]==' ':
+            break
+        print('Invalid move')
+    b[int(s)-1] = p
+    for j in range(0,9,3):
+        print('|'.join(b[j:j+3]))
+    if any(all(b[k]==p for k in w) for w in wins):
+        print(p,'Wins')
+        break
+    p = 'O' if p=='X' else 'X'
+else:
+    print('Draw')
+
+-------------------------------------------------------
+
+Q2 (OR). Given a number of cities and the cost of connecting them, find the minimum cost to connect all cities. Use Kruskal's algorithm to solve.
+
+edges, vertices, expected = ([(6, 'A', 'B'), (15, 'A', 'G'), (11, 'B', 'C'), (5, 'B', 'D'), (17, 'C', 'D'), (25, 'C', 'G'), (9, 'C', 'F'), (22, 'D', 'E'), (10, 'E', 'F'), (12, 'G', 'F')], 'ABCDEFG', 53)
+p = {v: v for v in vertices}
+cost = 0
+count = 0
+def find(x):
+    while p[x] != x:
+        x = p[x]
+    return x
+for w, u, v in sorted(edges):
+    a, b = (find(u), find(v))
+    if a != b:
+        p[a] = b
+        cost += w
+        count += 1
+        print(u, v, w)
+print("Minimum Cost:", cost)

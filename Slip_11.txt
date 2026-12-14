@@ -1,0 +1,67 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 11
+
+-------------------------------------------------------
+
+Q1. Given an array of integers, write a Python Program to sort the array in ascending order using Selection Sort.
+
+a = [64, 25, 12, 22, 11]
+for i in range(len(a)):
+    m = i
+    for j in range(i+1, len(a)):
+        if a[j] < a[m]:
+            m = j
+    a[i], a[m] = a[m], a[i]
+print("Sorted:", a)
+
+-------------------------------------------------------
+
+Q2. Write a Python program to implement Breadth First Search algorithm. Refer the following graph as an Input for the program.[Initial node=1,Goal node=8]
+
+from collections import deque
+g, start, goal, expected = ({1: [2, 4], 2: [3], 3: [4, 5, 6], 4: [2], 5: [7, 8], 6: [8], 7: [8], 8: []}, 1, 8, [1, 2, 3, 5, 8])
+q = deque([[start]])
+seen = {start}
+out = []
+while q:
+    path = q.popleft()
+    n = path[-1]
+    out.append(n)
+    if n == goal:
+        out = path
+        break
+    for i in g[n]:
+        if i not in seen:
+            seen.add(i)
+            q.append(path + [i])
+print("Path:", out)
+
+-------------------------------------------------------
+
+Q2 (OR). Write a Program to Implement Monkey Banana Problem using Python.
+
+from collections import deque
+q = deque([(('A', 'B', False, False), [])])
+seen = set()
+while q:
+    s, path = q.popleft()
+    m, b, up, got = s
+    if s in seen:
+        continue
+    seen.add(s)
+    if got:
+        break
+    if not up:
+        for x in 'ABC':
+            if x != m:
+                q.append(((x, b, False, False), path + ['Walk to ' + x]))
+            if m == b and x != b:
+                q.append(((x, x, False, False), path + ['Push box to ' + x]))
+        if m == b:
+            q.append(((m, b, True, False), path + ['Climb box']))
+    elif m == b == 'C':
+        q.append(((m, b, True, True), path + ['Get banana']))
+print(*path, sep="\n")

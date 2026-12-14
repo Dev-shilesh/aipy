@@ -1,0 +1,64 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 19
+
+-------------------------------------------------------
+
+Q1. Write a Program to Implement Depth First Search using Python.
+
+g, start, expected = ({'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}, 'A', ['A', 'B', 'D', 'E', 'C', 'F'])
+seen = set()
+out = []
+def dfs(n):
+    if n not in seen:
+        out.append(n)
+        seen.add(n)
+        for i in g[n]:
+            dfs(i)
+dfs(start)
+print(*out)
+
+-------------------------------------------------------
+
+Q2. Write a Python program to implement Breadth First Search algorithm. Refer the following graph as an Input for the program.[Initial node=1,Goal node=8]
+
+from collections import deque
+g, start, goal, expected = ({1: [2, 4], 2: [3], 3: [4, 5, 6], 4: [2], 5: [7, 8], 6: [8], 7: [8], 8: []}, 1, 8, [1, 2, 3, 5, 8])
+q = deque([[start]])
+seen = {start}
+out = []
+while q:
+    path = q.popleft()
+    n = path[-1]
+    out.append(n)
+    if n == goal:
+        out = path
+        break
+    for i in g[n]:
+        if i not in seen:
+            seen.add(i)
+            q.append(path + [i])
+print("Path:", out)
+
+-------------------------------------------------------
+
+Q2 (OR). Write a program to implement A* algorithm.
+
+from heapq import heappush, heappop
+g = {'A': [('B', 1), ('C', 4)], 'B': [('D', 2)], 'C': [('D', 1)], 'D': []}
+h = {'A': 3, 'B': 2, 'C': 1, 'D': 0}
+q = [(h['A'], 0, 'A', ['A'])]
+best = {}
+while q:
+    f, c, n, path = heappop(q)
+    if n in best and best[n] <= c:
+        continue
+    best[n] = c
+    if n == 'D':
+        break
+    for v, w in g[n]:
+        heappush(q, (c + w + h[v], c + w, v, path + [v]))
+print("Path:", path)
+print("Cost:", c)

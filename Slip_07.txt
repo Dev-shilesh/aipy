@@ -1,0 +1,62 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 07
+
+-------------------------------------------------------
+
+Q1. Write a Program to Implement Breadth First Search using Python.
+
+from collections import deque
+g, start, goal, expected = ({'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}, 'A', None, ['A', 'B', 'C', 'D', 'E', 'F'])
+q = deque([[start]])
+seen = {start}
+out = []
+while q:
+    path = q.popleft()
+    n = path[-1]
+    out.append(n)
+    if n == goal:
+        out = path
+        break
+    for i in g[n]:
+        if i not in seen:
+            seen.add(i)
+            q.append(path + [i])
+print(*out)
+
+-------------------------------------------------------
+
+Q2. Write a program to implement Iterative Deepening DFS algorithm.
+
+g = {'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F', 'G'], 'D': ['H', 'I'], 'F': ['K']}
+out = []
+def dfs(n, d):
+    print(n, end=" ")
+    if n == 'G':
+        return True
+    if d == 0:
+        return False
+    for i in g.get(n, []):
+        if dfs(i, d - 1):
+            return True
+    return False
+for d in range(10):
+    print("\nDepth", d, ":", end=" ")
+    if dfs("A", d):
+        print("\nGoal Found")
+        break
+
+-------------------------------------------------------
+
+Q2 (OR). Write a program to conduct min - max algorithm
+
+a = [3, 5, 6, 9, 1, 2, 0, -1]
+def minimax(d, i, maxi):
+    if d == 3:
+        return a[i]
+    x = minimax(d + 1, i * 2, not maxi)
+    y = minimax(d + 1, i * 2 + 1, not maxi)
+    return max(x, y) if maxi else min(x, y)
+print("Optimal Value:", minimax(0,0,True))

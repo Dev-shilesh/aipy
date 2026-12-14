@@ -1,0 +1,69 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 03
+
+-------------------------------------------------------
+
+Q1. Given an array of integers, write a Python Program to sort the array in ascending order using Selection Sort.
+
+a = [64, 25, 12, 22, 11]
+for i in range(len(a)):
+    m = i
+    for j in range(i+1, len(a)):
+        if a[j] < a[m]:
+            m = j
+    a[i], a[m] = a[m], a[i]
+print("Sorted:", a)
+
+-------------------------------------------------------
+
+Q2. Implement Minimum Spanning Tree using Kruskal’s Algorithm.
+
+edges, vertices, expected = ([(1, 'A', 'B'), (3, 'A', 'C'), (2, 'B', 'C'), (4, 'B', 'D'), (5, 'C', 'D')], 'ABCD', 7)
+p = {v: v for v in vertices}
+cost = 0
+count = 0
+def find(x):
+    while p[x] != x:
+        x = p[x]
+    return x
+for w, u, v in sorted(edges):
+    a, b = (find(u), find(v))
+    if a != b:
+        p[a] = b
+        cost += w
+        count += 1
+        print(u, v, w)
+print("Minimum Cost:", cost)
+
+-------------------------------------------------------
+
+Q2 (OR). Write a Program to implement 8-Puzzle problem using Python.
+
+from collections import deque
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+q = deque([(start, [])])
+seen = {start}
+while q:
+    s, path = q.popleft()
+    if s == goal:
+        break
+    i = s.index(0)
+    r, c = divmod(i, 3)
+    for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+        x, y = (r + dr, c + dc)
+        if 0 <= x < 3 and 0 <= y < 3:
+            j = x * 3 + y
+            t = list(s)
+            t[i], t[j] = (t[j], t[i])
+            t = tuple(t)
+            if t not in seen:
+                seen.add(t)
+                q.append((t, path + [s]))
+for state in path+[s]:
+    for i in range(0,9,3):
+        print(*state[i:i+3])
+    print()

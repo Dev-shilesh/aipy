@@ -1,0 +1,58 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 09
+
+-------------------------------------------------------
+
+Q1. Write a Program to Implement Depth First Search using Python.
+
+g, start, expected = ({'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}, 'A', ['A', 'B', 'D', 'E', 'C', 'F'])
+seen = set()
+out = []
+def dfs(n):
+    if n not in seen:
+        out.append(n)
+        seen.add(n)
+        for i in g[n]:
+            dfs(i)
+dfs(start)
+print(*out)
+
+-------------------------------------------------------
+
+Q2. Write a program to implement Iterative Deepening DFS algorithm. [ Goal Node =G]
+
+g = {'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F', 'G'], 'D': ['H', 'I'], 'F': ['K']}
+out = []
+def dfs(n, d):
+    print(n, end=" ")
+    if n == 'G':
+        return True
+    if d == 0:
+        return False
+    for i in g.get(n, []):
+        if dfs(i, d - 1):
+            return True
+    return False
+for d in range(10):
+    print("\nDepth", d, ":", end=" ")
+    if dfs("A", d):
+        print("\nGoal Found")
+        break
+
+-------------------------------------------------------
+
+Q2 (OR). Develop Healthcare Appointment Bot (simple chatbot that helps patients book appointments or find clinic information.)
+
+print("Healthcare Appointment Bot")
+while True:
+ s=input("You: ").lower()
+ if s=="bye": print("Bot: Take care!");break
+ elif "appointment" in s:
+  name=input("Patient Name: ");date=input("Enter Date: ");print("Demo appointment:",name,date)
+ elif "time" in s: print("Bot: 9 AM to 5 PM")
+ elif "doctor" in s: print("Bot: General Physician available")
+ elif "address" in s: print("Bot: City Hospital, Nashik")
+ else: print("Bot: Ask about appointment or clinic")

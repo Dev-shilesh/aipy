@@ -1,0 +1,64 @@
+
+
+
+
+ARTIFICIAL INTELLIGENCE - SLIP 18
+
+-------------------------------------------------------
+
+Q1. Write a Program to Implement Breadth First Search using Python.
+
+from collections import deque
+g, start, goal, expected = ({'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}, 'A', None, ['A', 'B', 'C', 'D', 'E', 'F'])
+q = deque([[start]])
+seen = {start}
+out = []
+while q:
+    path = q.popleft()
+    n = path[-1]
+    out.append(n)
+    if n == goal:
+        out = path
+        break
+    for i in g[n]:
+        if i not in seen:
+            seen.add(i)
+            q.append(path + [i])
+print(*out)
+
+-------------------------------------------------------
+
+Q2. Write a Program to Implement Tic-Tac-Toe game using Python.
+
+b = [' ']*9
+wins = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+p = 'X'
+for turn in range(9):
+    while True:
+        s = input(p+' Enter position (1-9): ')
+        if s in list('123456789') and b[int(s)-1]==' ':
+            break
+        print('Invalid move')
+    b[int(s)-1] = p
+    for j in range(0,9,3):
+        print('|'.join(b[j:j+3]))
+    if any(all(b[k]==p for k in w) for w in wins):
+        print(p,'Wins')
+        break
+    p = 'O' if p=='X' else 'X'
+else:
+    print('Draw')
+
+-------------------------------------------------------
+
+Q2 (OR). Develop a FAQ Bot for a University Website (This chatbot can help students with common questions about admissions, course registration, or contact details.)
+
+print("University FAQ Bot")
+while True:
+ s=input("You: ").lower()
+ if s=="bye": print("Bot: Goodbye!");break
+ elif "admission" in s: print("Bot: Apply on admission portal")
+ elif "registration" in s: print("Bot: Visit course registration portal")
+ elif "course" in s: print("Bot: BSc, MSc and MCA")
+ elif "contact" in s: print("Bot: Contact university office")
+ else: print("Bot: Ask about admission or courses")
